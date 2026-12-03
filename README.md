@@ -1,5 +1,5 @@
 # RapidExpress API (Parcial 3 PBD)
-
+Emely Muñoz & Yahir Romero
 ## Ejecución local
 
 1. `npm install`
