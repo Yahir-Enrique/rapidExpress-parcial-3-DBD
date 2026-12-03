@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030812">
+  <meta name="description" content="RapidExpress · Panel de control de envíos">
+  <title>RapidExpress · Panel de envíos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fondo animado -->
+  <div class="fondo" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <span class="lineas"></span>
+    <span class="grano"></span>
+  </div>
+
+  <aside class="lateral">
+    <a class="marca" href="#" data-vista="resumen" aria-label="Ir al resumen">
+      <span class="marca-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M13.2 2.2 4.6 13.1c-.4.5 0 1.2.6 1.2h4.5l-.9 7.5 8.6-11.1c.4-.5 0-1.2-.6-1.2h-4.4l.8-7.3Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="marca-texto">
+        <strong>RapidExpress</strong>
+        <small>Panel de envíos</small>
+      </span>
+    </a>
+
+    <nav id="menu" aria-label="Navegación principal">
+      <span class="grupo">Administrar</span>
+      <button data-vista="resumen">
+        <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+          <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+        </svg>
+        Resumen
+      </button>
+      <button data-vista="clientes">
+        <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Clientes
+      </button>
+      <button data-vista="repartidores">
+        <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 3h14v13H1z"/><path d="M15 8h4l4 4v4h-8z"/>
+          <circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>
+        </svg>
+        Repartidores
+      </button>
+      <button data-vista="envios">
+        <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/>
+        </svg>
+        Envíos
+      </button>
+      <span class="grupo">Consultar</span>
+      <button data-vista="busquedas">
+        <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        Búsquedas
+      </button>
+    </nav>
+
+    <div class="lateral-pie">
+      <span class="punto"></span>
+      Todos los sistemas en línea
+    </div>
+  </aside>
+
+  <main>
+    <header class="barra">
+      <div class="miga">
+        <span class="miga-marca">RapidExpress</span>
+        <span class="miga-sep">/</span>
+        <strong id="miga-vista">Resumen</strong>
+      </div>
+      <div class="barra-acciones">
+        <span class="chip estado"><span class="punto"></span> En línea</span>
+        <span class="chip" id="fecha-hoy"></span>
+      </div>
+    </header>
+
+    <div id="contenido" tabindex="-1"></div>
+  </main>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+    <form id="formulario">
+      <button type="button" class="dialogo-cerrar" id="cerrar-dialogo" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <h2 id="dialogo-titulo"></h2>
+      <div id="dialogo-campos"></div>
+      <p id="dialogo-error" class="error" role="alert" hidden></p>
+      <div class="acciones">
+        <button type="button" class="secundario" id="cancelar">Cancelar</button>
+        <button type="submit" class="primario">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
